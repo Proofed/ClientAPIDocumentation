@@ -658,9 +658,15 @@ components:
         Standard error response payload returned for unsuccessful API requests.
       properties:
         code:
-          type: string
-          description: A short error code identifying the type of error.
-          example: "4000"
+          type: integer
+          format: int32
+          description: >
+            A number identifying the type of error: 2000 general error,
+            3000 invalid value, 4000 duplicate, 5000 required value missing,
+            6000 not allowed, 7000 missing or invalid header. Sent as a JSON
+            number, not a string.
+          enum: [2000, 3000, 4000, 5000, 6000, 7000]
+          example: 3000
         field:
           type: string
           description: The specific field related to the error, if applicable.
