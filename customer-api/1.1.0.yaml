@@ -624,7 +624,7 @@ components:
       examples:
         invalidServices:
           value:
-            code: 4000
+            code: 3000
             field: "services"
             message: "list of services not found"
           summary: Error response when invalid service combination is provided
