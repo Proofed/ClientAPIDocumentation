@@ -1,0 +1,26 @@
+# PP-2662: the Markdown export, llms.txt and llms-full.txt are generated
+# from the OpenAPI specs. This fails a pull request whose specs changed
+# without regenerating them (npm run build:ai-docs).
+name: AI docs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run check:ai-docs

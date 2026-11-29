@@ -1,0 +1,16 @@
+{
+  "name": "client-api-documentation",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:ai-docs": "node scripts/build-ai-docs.mjs",
+    "check:ai-docs": "node scripts/build-ai-docs.mjs --check",
+    "test": "node --test \"scripts/**/*.test.mjs\""
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
+  }
+}
