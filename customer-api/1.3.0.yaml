@@ -481,10 +481,17 @@ components:
           example: 123
         workItemIdentity:
           type: string
-          maxLength: 40
+          maxLength: 150
           description: >
             **Conditional.** Required when `workItemFormat` is not `JSON` (i.e. for file uploads). Used to construct the stored filename, formed as `workItemIdentity` + `.` + `workItemFormat` (e.g. `Document-1.DOCX`).
             Valid characters include alphanumeric characters, hyphen (-), and underscore (_).
+            Maximum 150 characters.
+
+
+            A value longer than 150 characters is rejected with a 400 validation response:
+            `{"type":"https://tools.ietf.org/html/rfc7231#section-6.5.1","title":"One or more validation errors occurred.","status":400,"traceId":"...","errors":{"WorkItemIdentity":["The field WorkItemIdentity must be a string or array type with a maximum length of '150'."]}}`.
+            A value with any other character is rejected with a 400 `{"code":3000,"field":"workItemIdentity","message":"Unsupported character found"}`,
+            and a file upload without a `workItemIdentity` with a 400 `{"code":3000,"field":"workItemIdentity","message":"Name of the document required"}`.
           example: "Document-1"
         workItemStyleName:
           type: string
