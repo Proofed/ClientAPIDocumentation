@@ -428,7 +428,7 @@ components:
           example: 123
         workItemIdentity:
           type: string
-          maxLength: 40
+          maxLength: 150
           description: >
             **Conditional.** Required if `workItemFormat` is not "JSON". Used to construct the filename.
             Valid characters include alphanumeric characters, hyphen (-), and underscore (_).
