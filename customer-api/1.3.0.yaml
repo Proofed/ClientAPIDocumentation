@@ -327,19 +327,19 @@ paths:
 
         - The Proofed system may retry the webhook if it receives other bad status codes (e.g., 5xx).
 
-        - In case of an issue while processing the order, the `message` field will contain: "exception: [Error={error}] [InvocationId={id}]".
+        - If an order you submitted could not be created, the `message` field contains exactly "Exception: The order could not be created".
 
 
         **Webhook Types:**
 
         
-        - **Order Created:** Notifies when an order is successfully created.
+        - **Order Created:** Notifies when an order is successfully created. The `message` is `Order.Created`.
 
         
-        - **Order Complete:** Notifies when an order is completed (in development, not yet deployed).
+        - **Order Complete:** Notifies when an order is completed. The `message` is `Order.Complete`.
 
         
-        - **Order Canceled:** Notifies when an order is canceled (in development, not yet deployed).
+        - **Order Canceled:** Notifies when an order is canceled. The `message` is `Order.Canceled`.
 
         
       operationId: orderCallback
@@ -615,13 +615,15 @@ components:
       description: >
         Payload sent via webhook when the API backend completes order actions (creation, completion, or cancellation).
       required:
-        - idempotencyId
         - orderId
         - message
       properties:
         idempotencyId:
           type: string
-          description: The idempotency identifier matching the original order submission.
+          description: >
+            The idempotency identifier matching the original order submission.
+            Always sent with Order.Created and with the could-not-be-created exception.
+            Order.Complete and Order.Canceled may arrive without it: identify the order by `orderId`.
           example: "0aa98460-7156-4e48-99b6-909f9a527229"
         orderId:
           type: integer
@@ -649,13 +651,13 @@ components:
             - **Order.Created:** The order has been created.
 
 
-            - **Order.Complete:** The order has been completed (in development, not yet deployed).
+            - **Order.Complete:** The order has been completed.
             
             
-            - **Order.Canceled:** The order has been canceled (in development, not yet deployed).
+            - **Order.Canceled:** The order has been canceled.
             
             
-            - **Exception: [Error={error}] [InvocationId={id}]:** An issue occurred while processing the order, where `{error}` is the error description and `{id}` is the invocation identifier.
+            - **Exception: The order could not be created:** The order you submitted could not be created. This exact text is always sent; it carries no error detail.
 
 
           example: "Order.Created"
