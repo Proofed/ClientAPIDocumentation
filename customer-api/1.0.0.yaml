@@ -546,10 +546,12 @@ components:
       properties:
         idempotencyId:
           type: string
+          nullable: true
           description: >
             The idempotency identifier matching the original order submission.
-            Always sent with Order.Created and with the could-not-be-created exception.
-            Order.Complete and Order.Canceled may arrive without it: identify the order by `orderId`.
+            Normally sent with Order.Created and with the could-not-be-created exception.
+            Any callback may arrive with it missing or null (Order.Complete and Order.Canceled often do):
+            identify the order by `orderId`.
           example: "0aa98460-7156-4e48-99b6-909f9a527229"
         orderId:
           type: integer
@@ -558,6 +560,7 @@ components:
         deadline:
           type: string
           format: date-time
+          nullable: true
           description: >
             The deadline for the order completion (applicable for Order Created).
             Provided in ISO 8601 format (e.g. "2025-03-12T16:05:13.0000000Z").
@@ -565,6 +568,7 @@ components:
           example: "2025-03-12T16:05:13.0000000Z"
         wordCount:
           type: integer
+          nullable: true
           description: >
             The total word count of the submitted content (applicable for Order Created).
           example: 500

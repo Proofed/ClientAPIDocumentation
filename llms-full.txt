@@ -482,7 +482,7 @@ Content type `application/json`, schema `OrderCallback`.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `idempotencyId` | string | no | The idempotency identifier matching the original order submission. Always sent with Order.Created and with the could-not-be-created exception. Order.Complete and Order.Canceled may arrive without it: identify the order by `orderId`. |
+| `idempotencyId` | string | no | The idempotency identifier matching the original order submission. Normally sent with Order.Created and with the could-not-be-created exception. Any callback may arrive with it missing or null (Order.Complete and Order.Canceled often do): identify the order by `orderId`. |
 | `orderId` | integer | yes | The unique Proofed order identifier. |
 | `deadline` | string (date-time) | no | The deadline for the order completion (applicable for Order Created). Provided in ISO 8601 format (e.g. "2025-03-12T16:05:13.0000000Z"). The timezone is UTC+0. |
 | `wordCount` | integer | no | The total word count of the submitted content (applicable for Order Created). |
@@ -568,7 +568,7 @@ Payload sent via webhook when the API backend completes order actions (creation,
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `idempotencyId` | string | no | The idempotency identifier matching the original order submission. Always sent with Order.Created and with the could-not-be-created exception. Order.Complete and Order.Canceled may arrive without it: identify the order by `orderId`. |
+| `idempotencyId` | string | no | The idempotency identifier matching the original order submission. Normally sent with Order.Created and with the could-not-be-created exception. Any callback may arrive with it missing or null (Order.Complete and Order.Canceled often do): identify the order by `orderId`. |
 | `orderId` | integer | yes | The unique Proofed order identifier. |
 | `deadline` | string (date-time) | no | The deadline for the order completion (applicable for Order Created). Provided in ISO 8601 format (e.g. "2025-03-12T16:05:13.0000000Z"). The timezone is UTC+0. |
 | `wordCount` | integer | no | The total word count of the submitted content (applicable for Order Created). |
