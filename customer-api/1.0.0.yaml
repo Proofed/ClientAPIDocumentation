@@ -278,19 +278,19 @@ paths:
 
         - The Proofed system may retry the webhook if it receives other bad status codes (e.g., 5xx).
 
-        - In case of an issue while processing the order, the `message` field will contain: "exception: [Error={error}] [InvocationId={id}]".
+        - If an order you submitted could not be created, the `message` field contains exactly "Exception: The order could not be created".
 
 
         **Webhook Types:**
 
         
-        - **Order Created:** Notifies when an order is successfully created.
+        - **Order Created:** Notifies when an order is successfully created. The `message` is `Order.Created`.
 
         
-        - **Order Complete:** Notifies when an order is completed (in development, not yet deployed).
+        - **Order Complete:** Notifies when an order is completed. The `message` is `Order.Complete`.
 
         
-        - **Order Canceled:** Notifies when an order is canceled (in development, not yet deployed).
+        - **Order Canceled:** Notifies when an order is canceled. The `message` is `Order.Canceled`.
 
         
       operationId: orderCallback
@@ -541,13 +541,17 @@ components:
       description: >
         Payload sent via webhook when the API backend completes order actions (creation, completion, or cancellation).
       required:
-        - idempotencyId
         - orderId
         - message
       properties:
         idempotencyId:
           type: string
-          description: The idempotency identifier matching the original order submission.
+          nullable: true
+          description: >
+            The idempotency identifier matching the original order submission.
+            Normally sent with Order.Created and with the could-not-be-created exception.
+            Any callback may arrive with it missing or null (Order.Complete and Order.Canceled often do):
+            identify the order by `orderId`.
           example: "0aa98460-7156-4e48-99b6-909f9a527229"
         orderId:
           type: integer
@@ -556,6 +560,7 @@ components:
         deadline:
           type: string
           format: date-time
+          nullable: true
           description: >
             The deadline for the order completion (applicable for Order Created).
             Provided in ISO 8601 format (e.g. "2025-03-12T16:05:13.0000000Z").
@@ -563,6 +568,7 @@ components:
           example: "2025-03-12T16:05:13.0000000Z"
         wordCount:
           type: integer
+          nullable: true
           description: >
             The total word count of the submitted content (applicable for Order Created).
           example: 500
@@ -575,13 +581,13 @@ components:
             - **Order.Created:** The order has been created.
 
 
-            - **Order.Complete:** The order has been completed (in development, not yet deployed).
+            - **Order.Complete:** The order has been completed.
             
             
-            - **Order.Canceled:** The order has been canceled (in development, not yet deployed).
+            - **Order.Canceled:** The order has been canceled.
             
             
-            - **Exception: [Error={error}] [InvocationId={id}]:** An issue occurred while processing the order, where `{error}` is the error description and `{id}` is the invocation identifier.
+            - **Exception: The order could not be created:** The order you submitted could not be created. This exact text is always sent; it carries no error detail.
 
 
           example: "Order.Created"
@@ -591,13 +597,13 @@ components:
               summary: Order successfully created
             complete:
               value: "Order.Complete"
-              summary: Order completed (in development)
+              summary: Order completed
             canceled:
               value: "Order.Canceled"
-              summary: Order canceled (in development)
+              summary: Order canceled
             exception:
-              value: "exception: [Error=DatabaseTimeout] [InvocationId=abc123]"
-              summary: Exception due to an issue during order processing
+              value: "Exception: The order could not be created"
+              summary: The order could not be created
     ErrorResponse:
       type: object
       description: >
