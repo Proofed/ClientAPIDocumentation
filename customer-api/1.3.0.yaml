@@ -138,7 +138,7 @@ paths:
                 $ref: "#/components/schemas/UnauthorizedErrorResponse"
         "413":
           description: >
-            **Payload Too Large** – The request payload exceeds the maximum allowed size of 4 MB.
+            **Payload Too Large** – The request is larger than 30,000,000 bytes (30 MB), about 22 MB of document sent as Base64. The body is the usual error, for example `{"code": 6000, "field": "workItem", "message": "The request is larger than the 30 MB limit (30,000,000 bytes). Send a document over about 20 MB by documentUrl instead."}`.
           content:
             application/json:
               schema:
